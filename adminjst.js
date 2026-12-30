@@ -17,7 +17,7 @@ import {
 
 /* FIREBASE CONFIG */
 const firebaseConfig = {
-  apiKey: "AIzaSyCvtWhFgdnMX8mXjOeWGrtYQDnHwdFcSa8",
+  apiKey: "",
   authDomain: "campusfix-1906.firebaseapp.com",
   projectId: "campusfix-1906",
   storageBucket: "campusfix-1906.firebasestorage.app",
