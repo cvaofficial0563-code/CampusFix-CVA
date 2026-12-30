@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusFix Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="adminst.css">
+
+</head>
+<body>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="loginView" class="login-screen">
+    <div class="login-art">
+      <div class="brand brand-light"><span class="brand-mark">CVA</span><span>Campus<span class="brand-accent">Fix</span></span></div>
+      <div class="art-copy">
+        <span class="eyebrow">CAMPUS OPERATIONS</span>
+        <h1>Make every<br>complaint count.</h1>
+        <p>One workspace to review campus issues, track progress and keep students informed.</p>
+      </div>
+      <div class="art-bottom"><span class="pulse-dot"></span> Campus service management</div>
+      <div class="art-orb orb-one"></div><div class="art-orb orb-two"></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-brand brand"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Fix</span></span></div>
+      <div class="login-form-wrap">
+        <span class="eyebrow">ADMINISTRATOR ACCESS</span>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in to manage campus complaints.</p>
+        <form id="loginForm">
+          <label for="adminPassword">Admin password</label>
+          <div class="password-wrap">
+            <input id="adminPassword" type="password" placeholder="Enter your admin password" autocomplete="current-password" required>
+            <button id="togglePassword" class="icon-button" type="button" aria-label="Show password">◉</button>
+          </div>
+          <p id="loginError" class="error-text"></p>
+          <button id="loginButton" class="btn btn-primary btn-wide" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="security-note"><span>▣</span> Protected administrator workspace</div>
+      </div>
+      <p class="login-footer">CampusFix · Smart Campus Complaint Portal</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand sidebar-brand"><span class="brand-mark">CVA</span><span>Campus<span class="brand-accent">Fix</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+      <button class="nav-item" data-page="complaints"><span class="nav-icon">▤</span> All complaints <span id="navTotal" class="nav-count">0</span></button>
+      <div class="sidebar-bottom">
+        <div class="admin-card"><div class="admin-avatar">A</div><div><strong>Administrator</strong><small>CampusFix Admin</small></div><span class="online-dot"></span></div>
+        <button id="logoutButton" class="logout-button"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="topbar-actions"><span class="live-indicator"><span></span> Connected session</span><button id="refreshButton" class="btn btn-light">↻ <span>Refresh</span></button></div>
+      </header>
+
+      <section class="page-heading">
+        <div><span class="eyebrow">CAMPUSFIX ADMIN</span><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">Here’s what’s happening with campus complaints.</p></div>
+        <button id="exportButton" class="btn btn-primary">⇩ <span>Export CSV</span></button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Total complaints</span><span class="stat-icon icon-blue">▤</span></div><div class="stat-value" id="totalStat">0</div><div class="stat-foot">All submissions received</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon icon-amber">◷</span></div><div class="stat-value" id="pendingStat">0</div><div class="stat-foot"><span class="mini-dot amber"></span> Awaiting action</div></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon icon-violet">↻</span></div><div class="stat-value" id="progressStat">0</div><div class="stat-foot"><span class="mini-dot violet"></span> Being addressed</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Resolved</span><span class="stat-icon icon-green">✓</span></div><div class="stat-value" id="resolvedStat">0</div><div class="stat-foot"><span class="mini-dot green"></span> Successfully resolved</div></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><h2 id="tableHeading">Recent complaints</h2><p>Review submissions and update their status.</p></div><span id="lastUpdated" class="updated-label">Not refreshed yet</span></div>
+        <div class="toolbar">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by title, ID, category or location..."></div>
+          <select id="statusFilter" class="filter-select" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select>
+          <select id="categoryFilter" class="filter-select" aria-label="Filter by category"><option value="All">All categories</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>COMPLAINT</th><th>CATEGORY</th><th>LOCATION</th><th>PRIORITY</th><th>SUBMITTED</th><th>STATUS</th><th>ACTIONS</th></tr></thead>
+            <tbody id="complaintsBody"><tr><td colspan="7" class="table-empty">Sign in and refresh to load complaints.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">0 complaints</span><span>Data source: Google Sheets</span></div>
+      </section>
+      <footer class="app-footer"><span>© CampusFix Admin Dashboard</span><span>Built for smarter campus services</span></footer>
+    </main>
+  </div>
+
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">COMPLAINT DETAILS</span><h2 id="detailTitle">Complaint</h2></div><button class="close-button" data-close-modal aria-label="Close">×</button></div>
+      <div id="detailContent" class="detail-content"></div>
+      <div class="modal-actions"><button class="btn btn-light" data-close-modal>Close</button><button id="editDetailButton" class="btn btn-primary">Edit details</button></div>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-backdrop" data-close-edit></div>
+    <div class="modal-card edit-card">
+      <div class="modal-head"><div><span class="eyebrow">UPDATE RECORD</span><h2 id="editTitle">Edit complaint</h2></div><button class="close-button" data-close-edit aria-label="Close">×</button></div>
+      <form id="editForm" class="edit-form">
+        <input id="editId" type="hidden">
+        <label>Title<input id="editTitleInput" required maxlength="200"></label>
+        <div class="form-row"><label>Category<input id="editCategory" required maxlength="100"></label><label>Location<input id="editLocation" required maxlength="200"></label></div>
+        <div class="form-row"><label>Priority<select id="editPriority"><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></label><label>Status<select id="editStatus"><option>Pending</option><option>In Progress</option><option>Resolved</option></select></label></div>
+        <label>Description<textarea id="editDescription" required rows="4" maxlength="5000"></textarea></label>
+        <label>Admin response (shown to student)<textarea id="editResponse" rows="3" maxlength="3000" placeholder="Write an update or solution for the student..."></textarea></label>
+        <p id="editError" class="error-text"></p>
+        <div class="modal-actions"><button type="button" class="btn btn-light" data-close-edit>Cancel</button><button id="saveEditButton" type="submit" class="btn btn-primary">Save changes</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="adminjst.js" ></script>
+</body>
+</html>

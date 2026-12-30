@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFix | Smart Campus Complaint Portal</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">CVA</div><div><h1>CampusFix</h1><p>Smart Campus Complaint Portal</p></div></div>
+  <div class="tag">🎓 Student Innovation Project<br>Developed by <u><i>SHIVA KUSHWAHA</i></u></div>
+</header>
+
+<main>
+  <section class="intro">
+    <div><h2>Campus issue? Report it.</h2><p>A simple way to report and track campus problems.</p></div>
+    <button class="secondary" id="exportBtn" type="button">↓ Export CSV</button>
+    ,<a href="admin.html" class="admin-btn"> 🔐 Admin Panel</a>
+  </section>
+
+  <section class="stats" aria-label="Complaint summary">
+    <div class="stat"><div><span>Total Complaints</span><small>All reports</small></div><strong id="totalCount">0</strong></div>
+    <div class="stat"><div><span>Pending</span><small>Need attention</small></div><strong id="pendingCount">0</strong></div>
+    <div class="stat"><div><span>Resolved</span><small>Marked complete</small></div><strong id="resolvedCount">0</strong></div>
+  </section>
+
+  <div class="layout">
+    <section class="panel">
+      <h3>＋ New Complaint</h3><p class="sub">Share a campus issue with the team.</p>
+      <form id="complaintForm">
+        <label for="title">Complaint title *</label>
+        <input id="title" maxlength="80" placeholder="e.g. Computer lab internet not working" required>
+
+        <label for="category">Category *</label>
+        <select id="category" required><option value="">Choose category</option><option>Computer Lab</option><option>Classroom</option><option>Electricity</option><option>Water</option><option>Washroom</option><option>Hostel</option><option>Cleanliness</option><option>Other</option></select>
+
+        <label for="location">Location *</label>
+        <input id="location" maxlength="80" placeholder="e.g. IT Lab, Room 204" required>
+
+        <label for="priority">Priority *</label>
+        <select id="priority"><option>Normal</option><option>Urgent</option></select>
+
+        <label for="description">Description *</label>
+        <textarea id="description" maxlength="500" placeholder="Explain the problem briefly..." required></textarea>
+
+        <div class="upload-box">
+          <label for="complaintFile">📎 Upload Image / File *</label>
+          <input class="upload-input" type="file" id="complaintFile" accept="image/*,.pdf,.doc,.docx,.txt" multiple required>
+          <p class="upload-help">Upload files between 10 KB and 1 MB only.</p>
+          <div id="fileList"></div>
+          <p id="fileError" class="file-error" role="alert"></p>
+        </div>
+
+        <button class="primary" type="submit">Submit Complaint →</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h3>Complaint Dashboard</h3><p class="sub">Search, filter and update demo complaint status. Attachments appear under each complaint.</p>
+      <div class="toolbar"><input id="search" placeholder="Search complaints…" aria-label="Search complaints"><select id="filter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+      <div id="complaintList"></div>
+    </section>
+  </div>
+</main>
+
+<div class="demo-marquee"><marquee behavior="scroll" scrollamount="6" direction="left">THIS IS DEMO VERSION OF SITE • CAMPUSFIX STUDENT INNOVATION PROJECT</marquee></div>
+<hr>
+
+<section class="team-section">
+  <fieldset class="team-fieldset">
+    <legend><b><u>DEVELOPER &amp; TEAM INTRO</u></b></legend>
+    <h2 class="team-title">Our Team</h2>
+    <div class="team-grid">
+      <div class="member">
+        <img src="shiva.jpeg" alt="Shiva Kushwaha" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+        <div class="member-placeholder" style="display:none">SK</div>
+        <h3>SHIVA KUSHWAHA</h3><p><b style="color:#5e3213"><u>Team Leader & Developer</u></b><br>IT Student 1st year<br><b>GPK</b></p>
+      </div>
+      <div class="member"><img src="vai.png" alt="Vaibhav Shukla" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="member-placeholder" style="display:none">VS</div>
+      <h3>VAIBHAV SHUKLA</h3>
+      <p><b style="color:#5e3213"><u>Presenter Leader </u></b><br>IT Student 1st year<br><b>GPK</b></p></div>
+      <div class="member"><img src="pari.jpeg" alt="Parijat " onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="member-placeholder" style="display:none">PS</div>
+      <h3>PARIJAT SHUKLA</h3>
+      <p><b style="color:#5e3213"><u>Designer & Programmer</u></b><br>IT Student 1st year<br><b>GPK</b></p></div>
+      <div class="member"><img src="shreyas.png" alt="Shreyas Kumar" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="member-placeholder" style="display:none">SKS</div>
+      <h3>SHREYAS KUMAR </h3>
+      <p><b style="color:#5e3213"><u>Researcher </u></b><br>IT Student 1st year<br><b>GPK</b></p></div>
+      <div class="member"><img src="hitansh.jpeg" alt="Hitansh" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><div class="member-placeholder" style="display:none">HD</div>
+      <h3>HITANSH DWIVEDI</h3>
+      <p><b style="color:#5e3213"><u>Presenter
+
+      </u></b><br>IT Student 1st year<br><b>GPK</b></p></div>
+    </div>
+  </fieldset>
+</section>
+
+<div class="footer">CampusFix • Built for a student hackathon demo • No official college affiliation</div>
+
+<script type="module" src="script.js" ></script>
+</body>
+</html>
